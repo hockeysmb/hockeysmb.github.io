@@ -852,3 +852,17 @@ Sale de `claude/Auditoria_pulido_nov2026.md` (en el Proyecto). Prueba: `art_puli
   - Entrenadores: `jornadaHTML`, `nextJornadaTxt`, `penNoticeHTML`, `dtSinPrepararHTML`, `jugLegendHTML`, `tecFund`, `resTxt`, `ICO_COFRE` y el manejador `data-clxi`.
   - Jugadoras: `antesHTML`, `ayerHTML`, `semanaMini`, `partidosHoyHTML`, `proximoHTML`, `gaugeSVG`, `ringSVG`, `impHTML`, `partTxt`, `top1` y los manejadores `data-etab` y `data-hb`.
   - `setBig` se queda: lo usa `closeEditor`.
+
+## Pulido · bloque 2 (30 nov): un solo estilo, un protagonista, menos pestañas
+
+Sin funciones nuevas ni datos nuevos. Nada cambia en Firestore ni en las reglas.
+
+- **Estilo.** `estilos/base/16-pulido-trabajo.css` lleva a «Retransmisión» lo que quedaba con el aspecto anterior: espacio del equipo, ficha del jugador y ficha de partido (`#espacio`), modo pista, pizarra grande, botón «Dibujar el gráfico en la pizarra grande», «En SMB» (`.smb`), chips de equipo (`.team-chip`) y escalas (`.fh-esc`). Solo CSS; la zona de juego no se toca.
+- **Inicio.** En «Tu semana» (`myWeekHTML`), solo la primera fila con «Prepararla/Prepararlo» lleva el botón dorado y la clase `ag-next`; el resto pasa a `btn small ag-go` (enlace).
+- **Sesiones.** Un nivel de pestañas: Calendario y Lista son botones con `data-scope="mias"` y `data-sview`; Planificar y Cuerpo técnico, como antes. En «Cuerpo técnico», calendario/lista es un enlace. En el día del calendario, un botón «+ Sesión este día» y el enlace «o tecnificación».
+- **Paso 1 de la sesión.** Los cinco objetivos van en `<details class="ses-objs">`, abierto si alguno tiene texto.
+- **Elegir ejercicio.** «+ Crear uno nuevo» deja de ser el botón principal.
+- **Ficha de sesión (`openSheet`).** Solo muestra campos con texto; sin «—».
+- **Editor.** «Técnica y táctica individual» va en `<details class="tec-grp">`, abierto si hay categoría o técnica marcada (o si el usuario lo abrió: `ed.tecDet`).
+- **Dirección Técnica.** Un nivel: Resumen, Revisar, Banco, Equipos, Entrenadores, Liga y Horario. Equipos y Entrenadores siguen siendo `dtTab='equipo'` con `dtSub` `equipos` / `acceso` (los botones llevan los dos atributos). Entrenadores = acceso + seguimiento. El vestuario va al final de Liga. `dtSub='seg'` se trata como `acceso` y `'vest'` lleva a Liga.
+- **Pruebas tocadas:** `art_tecnica` y `art_contenidos` abren `.tec-grp > summary`; `web_general` usa el enlace de calendario/lista del cuerpo técnico.

@@ -75,7 +75,7 @@ async def main():
     await pg.click('[data-nav="ejercicios"]'); await pg.click('#btn-new'); await pg.wait_for_timeout(300)
     await pg.click('[data-fase="Ataque"]'); await pg.wait_for_timeout(200)
     ok(await pg.locator(f'[data-cont="{MIO}"]').count() == 1, 'sale al clasificar un ejercicio (Ataque)')
-    await pg.click('[data-tipo="tecnico"]'); await pg.click('[data-tcat="ben"]'); await pg.click('[data-tf="Conducción"]'); await pg.wait_for_timeout(200)
+    await pg.click('[data-tipo="tecnico"]'); await pg.click('.tec-grp > summary'); await pg.click('[data-tcat="ben"]'); await pg.click('[data-tf="Conducción"]'); await pg.wait_for_timeout(200)
     tec = await pg.locator('[data-tec="Conducir mirando al compañero"]').count() == 1
     ok(tec, 'el técnico entra en Conducción para todas las categorías')
     # 7. quitarlo de la lista

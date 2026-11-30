@@ -102,11 +102,11 @@ async def main():
       print('5a shared en db', [k for k in (await pg.evaluate('Object.keys(window.__fake.db())')) if k.startswith('shared/')])
       await pg.click('[data-nav="sesiones"]'); await pg.click('[data-scope="club"]'); await pg.wait_for_timeout(300)
       print('5a club', (await pg.inner_text('#ses-list'))[:160].replace('\n',' | '))
-      await pg.click('[data-sview="cal"]'); await pg.wait_for_timeout(300)
+      if await pg.locator('#ses-list .sub [data-sview="cal"]').count(): await pg.click('#ses-list .sub [data-sview="cal"]'); await pg.wait_for_timeout(300)
       await pg.click('[data-day="2026-10-20"]') if await pg.query_selector('[data-day="2026-10-20"]') else None
       print('5a cal', (await pg.inner_text('.cal-key')), '|', (await pg.inner_text('#cal-day'))[:80].replace('\n',' | '))
       await pg.screenshot(path=f'club_cal{W}.png', full_page=True)
-      await pg.click('[data-sview="list"]'); await pg.wait_for_timeout(200)
+      await pg.click('#ses-list .sub [data-sview="list"]'); await pg.wait_for_timeout(200)
       await pg.screenshot(path=f'club{W}.png', full_page=True)
       await pg.click('[data-sc="copy"]'); await pg.wait_for_timeout(500)
       print('5a copia abierta', await pg.is_visible('#ses-wrap'))

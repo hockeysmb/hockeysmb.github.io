@@ -87,12 +87,13 @@ function drawClass() {
       ${FASE_NAMES.map(f => `<button class="chip sm" type="button" data-fase="${esc(f)}" ${pressed(t.fases.includes(f))}>${esc(faseTxt(f))}</button>`).join('')}</div></div>
     ${t.fases.length ? `<div class="grp"><b>Qué se trabaja</b><p class="sub">Del modelo de juego. Marca lo principal, no todo.</p>
       ${t.fases.map(f => `<div class="opts" role="group" aria-label="${esc(faseTxt(f))}"><span class="sub">${esc(faseTxt(f))}:</span>${FASES[f].map(c => `<button class="chip sm" type="button" data-cont="${esc(c)}" data-cf="${esc(f)}" ${pressed(t.contenidos.includes(c))}>${esc(c)}</button>`).join('')}</div>`).join('')}</div>` : ''}
-    <div class="grp tec-grp"><b>Técnica y táctica individual</b><p class="sub">De los objetivos por categoría del club. Marca para qué categoría es y lo principal que se trabaja.</p>
+    <details class="grp tec-grp"${ed.tecDet || t.tec.length || t.cats.length ? ' open' : ''}><summary><b>Técnica y táctica individual</b> <span class="sub">(opcional)</span></summary><p class="sub">De los objetivos por categoría del club. Marca para qué categoría es y lo principal que se trabaja.</p>
       <div class="opts" role="group" aria-label="Categoría"><span class="sub">Categoría:</span>${CATS.map(([k, n]) => `<button class="chip sm" type="button" data-tcat="${k}" ${pressed(t.cats.includes(k))}>${esc(n)}</button>`).join('')}</div>
       <div class="opts" role="group" aria-label="Fundamento técnico"><span class="sub">Fundamento:</span>${TEC_NAMES.map(f => { const k = t.tec.filter(c => tecList(f).includes(c)).length; return `<button class="chip sm tf" type="button" data-tf="${esc(f)}" aria-expanded="${ed.tecOpen.includes(f)}">${esc(f)}${k ? ` · ${k}` : ''}</button>`; }).join('')}</div>
       ${ed.tecOpen.map(f => { const L = tecList(f, t.cats), extra = t.tec.filter(c => tecList(f).includes(c) && !L.includes(c)); return `<div class="opts" role="group" aria-label="${esc(f)}"><span class="sub">${esc(f)}${t.cats.length ? '' : ' (todas las categorías)'}:</span>${[...L, ...extra].map(c => `<button class="chip sm" type="button" data-tec="${esc(c)}" ${pressed(t.tec.includes(c))}>${esc(c)}</button>`).join('')}</div>`; }).join('')}
-    </div>`;
+    </details>`;
   edRv();
+  const td = box.querySelector('.tec-grp'); if (td) td.ontoggle = () => { ed.tecDet = td.open; };
   box.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { t.tipo = b.dataset.tipo; drawClass(); });
   box.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => { const k = b.dataset.tcat; t.cats = t.cats.includes(k) ? t.cats.filter(x => x !== k) : CATS.map(c => c[0]).filter(x => x === k || t.cats.includes(x)); drawClass(); });
   box.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { const f = b.dataset.tf; ed.tecOpen = ed.tecOpen.includes(f) ? ed.tecOpen.filter(x => x !== f) : [...ed.tecOpen, f]; drawClass(); });

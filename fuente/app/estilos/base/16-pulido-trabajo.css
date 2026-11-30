@@ -1,0 +1,115 @@
+/* ================= Pulido · bloque 2 (30 nov): un solo estilo en la parte de trabajo =================
+   Lleva a «Retransmisión» lo que se quedó con el aspecto anterior: el equipo, el jugador y la ficha de partido
+   (en #espacio), el modo pista, la pizarra grande, el botón del editor, «En SMB», los chips de equipo e Inicio.
+   Solo estética. La zona de juego no se toca. */
+
+/* ---- Inicio: un solo protagonista en «Tu semana» ---- */
+.ag-row.ag-next { background: var(--rt-hoy); box-shadow: inset 4px 0 0 var(--rt-dorado); padding-block: 12px; }
+.ag-row.ag-next .ag-t b { font-size: 17px; }
+.ag-row:not(.ag-next) .ag-st.todo { color: var(--muted); }
+.btn.ag-go, .ses-sec .btn.ag-go { background: none; box-shadow: none; color: var(--accent); padding-inline: 6px; text-decoration: underline; text-underline-offset: 3px; font: 600 15px/1.1 var(--font-body); }
+
+/* ---- Equipo, jugador y partido (#espacio) ---- */
+#espacio .pb-back { background: none; color: var(--accent); padding-left: 0; border-radius: 0; font: 600 16px/1 var(--font-body); }
+#espacio .pb-back:hover { text-decoration: underline; }
+.eq-cab { background: var(--smb-granate); border-radius: 0; padding: 16px; margin-bottom: 0; }
+.eq-cab h1 { font: 800 clamp(32px, 9vw, 44px)/1 var(--font-title); letter-spacing: .005em; }
+.eq-cab .eq-esc.grande { border-radius: 2px; background: #ffffff; color: var(--smb-granate); font-family: var(--font-display); }
+.eq-cab + .eq-tabs, #espacio .eq-tabs { margin-top: 0; background: var(--smb-granate-osc); box-shadow: none; }
+#espacio .eq-tabs button, #espacio div.eq-tabs button { color: #ebc8ce; }
+#espacio .eq-tabs button[aria-pressed="true"], #espacio div.eq-tabs button[aria-pressed="true"] { color: #ffffff; box-shadow: inset 0 -4px 0 var(--rt-dorado); }
+.eq-box { border-radius: 0; box-shadow: none; background: transparent; border-top: 2px solid var(--rt-tinta); padding: 14px 0 6px; }
+.eq-box h3 { font: 800 24px/1.05 var(--font-title); letter-spacing: .005em; }
+.eq-box h3 > span:first-child { display: none; }
+.eq-box h3 small { font: 500 13.5px/1.3 var(--font-body); }
+.eq-box h3 small.meta { padding-left: 0; }
+.pf-cab { border-radius: 0; box-shadow: none; background: transparent; padding: 4px 0 10px; border-bottom: 2px solid var(--rt-tinta); }
+.pf-cab h1 { font: 800 clamp(30px, 8vw, 40px)/1 var(--font-title); }
+.jg-ini, .eq-esc { border-radius: 2px; }
+#espacio .jg-row, #espacio .pt-row { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+#espacio .pt-row.hecho { border: 0; border-bottom: 1px solid var(--line); }
+.pt-bal span { background: transparent; border-radius: 0; border-left: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.pt-bal span:first-child { border-left: 0; padding-left: 0; }
+.pt-bal b { font: 800 34px/1 var(--font-title); }
+.res-chip { border-radius: 2px; font-family: var(--font-display); }
+.est, .pf-chips span { border-radius: 2px; }
+.fh-esc { border-radius: 0; gap: 0; box-shadow: inset 0 0 0 2px var(--rt-tinta); }
+.fh-eop { background: var(--surface); color: var(--fg); font: 700 15px/1.1 var(--font-display); }
+.fh-eop.si, .eq-box .fh-eop.si { background: var(--rt-sel); color: var(--rt-sel-txt); box-shadow: inset 0 -3px 0 var(--rt-dorado); }
+
+/* ---- Modo pista ---- */
+.pista-top { font-family: var(--font-display); }
+.pista-body h2 { font: 800 clamp(26px, 6vw, 36px)/1.05 var(--font-title); }
+.pista-timer { border-radius: 4px; border: 0; background: var(--rt-marcador); color: #ffffff; }
+.pista-timer.run { box-shadow: inset 0 -4px 0 var(--rt-dorado); }
+.pz-clock output { font: 900 clamp(56px, 12vw, 84px)/1 var(--font-title); color: var(--rt-dorado); }
+.pz-clock output.soon { color: #ffd84d; }
+.pz-clock output.over { color: #f4a097; }
+.pz-clock small { color: #c9cbd0; }
+.pz-bar { border-radius: 0; background: rgba(255, 255, 255, .2); }
+.pz-bar i { background: var(--rt-dorado); }
+.pista-timer .btn { box-shadow: inset 0 0 0 2px #ffffff; background: transparent; color: #ffffff; }
+.pista-timer .btn.primary { background: var(--rt-dorado); color: #141518; box-shadow: none; }
+.pq { background: var(--rt-hoy); border-left-color: var(--rt-dorado); border-radius: 0; }
+.pista-text h3 { font: 800 20px/1.1 var(--font-title); text-transform: none; letter-spacing: .005em; color: var(--fg); }
+.pista-text details, .pista-intro details { border-radius: 0; border: 0; border-top: 1px solid var(--line); background: transparent; padding-inline: 0; }
+.pz-plan button { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding-inline: 0; }
+.pz-plan .pz-n { border-radius: 2px; background: var(--rt-marcador); color: var(--rt-dorado); font-family: var(--font-display); }
+.pz-resume { border-radius: 0; background: var(--rt-hoy); color: var(--fg); box-shadow: inset 4px 0 0 var(--rt-dorado); }
+.dot { border-radius: 0; width: 14px; height: 6px; }
+.dot.done { background: var(--rt-tinta); box-shadow: none; }
+.dot.on { background: var(--rt-dorado); }
+.pz-stopk { font: 800 18px/1 var(--font-title); color: var(--fg); text-transform: none; letter-spacing: .005em; }
+.pz-zoom { border-radius: 2px; }
+
+/* ---- Pizarra grande: banda de tinta arriba, pista sobre gris claro, herramientas blancas ---- */
+.editor.board { background: var(--fill); color: var(--fg); }
+.editor.board .bd-top, .editor.board .hint { background: #141518; color: #c9cbd0; }
+.editor.board .bd-top { box-shadow: none; }
+.editor.board .hint { padding-top: 0; }
+.bd-done { border-radius: 4px; background: var(--rt-dorado); color: #141518; font: 700 17px/1 var(--font-display); }
+.bd-ic { border-radius: 4px; }
+.editor.board .bd-bar { background: var(--surface); border-top: 2px solid #141518; }
+.bd-t { border-radius: 4px; color: var(--muted); font-family: var(--font-display); font-size: 13px; }
+.bd-t[aria-pressed="true"] { background: #fff3c4; color: #141518; box-shadow: inset 0 0 0 2px #141518, inset 0 -6px 0 var(--rt-dorado); }
+.bd-t[aria-expanded="true"] { background: var(--fill); color: var(--fg); }
+.bd-t svg { border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line); }
+.editor.board #canvas { border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.editor.board .bd-sheet:not([hidden]) { border-radius: 0; border-top: 2px solid #141518; }
+.bd-pick { border-radius: 4px; }
+.bd-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #141518, inset 0 -5px 0 var(--rt-dorado); background: #fff3c4; color: #141518; }
+.editor.board .bd-empty:not([hidden]) { border-radius: 4px; background: #141518; color: #ffffff; }
+.editor.board .bd-finish:not([hidden]) { border-radius: 4px; background: var(--rt-dorado); color: #141518; }
+@media (min-width: 900px) and (min-height: 560px) {
+  #editor.board .bd-panel { background: var(--surface); border-right: 1px solid var(--line); }
+  #editor.board .bd-cur { color: #ffffff; }
+  #editor.board .hint { color: #e3e4e7; }
+}
+.bd-g { color: var(--muted); font-family: var(--font-display); letter-spacing: .03em; }
+.bd-tile { border-radius: 4px; background: var(--fill); color: var(--fg); }
+.bd-tile svg { border-radius: 2px; }
+.bd-tile:hover { background: var(--line); }
+.bd-tile[aria-pressed="true"] { background: #fff3c4; color: #141518; box-shadow: inset 0 0 0 2px #141518, inset 0 -5px 0 var(--rt-dorado); }
+/* el botón de la ficha que abre la pizarra */
+.editor:not(.board) .bd-open { border-radius: 4px; background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 2px var(--rt-tinta); font: 700 17px/1.2 var(--font-display); }
+
+/* ---- «En SMB» y otros restos ---- */
+.smb { background: transparent; border-left: 0; border-radius: 0; border-top: 2px solid var(--rt-tinta); padding: 12px 0 0; }
+.smb-tag { border-radius: 2px; }
+.badge { border-radius: 2px; }
+.team-chip, .team-chip[aria-pressed="false"] { border: 0; background: var(--fill); color: var(--fg); box-shadow: inset 4px 0 0 var(--tc); }
+.team-chip[aria-pressed="true"] { background: var(--rt-sel); color: var(--rt-sel-txt); box-shadow: inset 4px 0 0 var(--tc), inset 0 -3px 0 var(--rt-dorado); }
+.ses-bar h2 { font-family: var(--font-title); font-weight: 800; color: var(--fg); }
+.ses-bar .actions { flex-wrap: nowrap; }
+@media (max-width: 520px) { .ses-bar .actions { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; } .ses-bar .actions .ses-auto { grid-column: auto; white-space: normal; } }
+
+/* ---- Escalas de la ficha de partido y del tipo: segmentos con borde de tinta ---- */
+.fh-esc { gap: 2px; padding: 2px; background: var(--rt-tinta); box-shadow: none; }
+#espacio .fh-esc .fh-op, #espacio .fh-esc .fh-eop, .fh-esc .fh-op { border: 0; border-radius: 0; background: var(--surface); color: var(--fg); box-shadow: none; }
+#espacio .fh-esc .fh-op.si, #espacio .fh-esc .fh-eop.si, .fh-esc .fh-op.si, .fh-esc .fh-eop.si { background: var(--rt-sel); color: var(--rt-sel-txt); box-shadow: inset 0 -4px 0 var(--rt-dorado); }
+#espacio .eq-tabs button { white-space: nowrap; font-size: 15px; padding-inline: 8px; }
+/* Sesiones: las cuatro pestañas en una línea */
+#v-sesiones div.seg.scope { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+#v-sesiones div.seg.scope button { flex: none; padding-inline: 9px; white-space: nowrap; }
+#espacio .eq-tabs { display: flex; width: 100%; }
+#espacio .eq-tabs button { flex: 1 1 auto; }

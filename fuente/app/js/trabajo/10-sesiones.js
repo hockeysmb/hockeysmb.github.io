@@ -124,7 +124,7 @@ function calendarHTML(shown, club) {
       <div class="cal-grid">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span class="cal-dow" aria-hidden="true">${x}</span>`).join('')}${cells.join('')}</div>
       <p class="sub cal-key">${agAll.length ? '<span class="cal-chip todo tc0">Entreno</span> sin preparar · ' : ''}${club ? [...new Set(shown.map(who).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).map(n => `<span class="cal-chip tc${coachIdx(n)}">${esc(normName(n) === normName(readAuthor()) ? 'Tú' : n)}</span>`).join(' ') + ' · ✓ hecha' : `<span class="cal-chip tc0">Equipo</span> planificada <span class="cal-chip tc0 done">✓ Equipo</span> hecha`}${noDate ? ` · ${noDate} sin fecha: están en «Lista»` : ''}</p>
     </section>
-    <section class="cal-day" id="cal-day"><div class="lt-head"><h2 class="h-sec">${esc(fmtDate(calDay))}</h2><div class="actions"><button class="btn small primary" type="button" data-cal-new="">+ Sesión de equipo</button><button class="btn small" type="button" data-cal-new="tec">+ Tecnificación</button></div></div>
+    <section class="cal-day" id="cal-day"><div class="lt-head"><h2 class="h-sec">${esc(fmtDate(calDay))}</h2><div class="actions"><button class="btn small" type="button" data-cal-new="">+ Sesión este día</button><button class="linkb" type="button" data-cal-new="tec">o tecnificación</button></div></div>
       ${(agDay[calDay] || []).length ? `<ul class="ag-list">${agDay[calDay].map(it => agRowHTML(it, club)).join('')}</ul>` : ''}
       ${daySes.length ? daySes.map(x => x._club ? clubSesCard(x._club) : sesCard(x)).join('') : (agDay[calDay] || []).length ? '' : `<p class="sub">${sinEntreno(calDay) ? 'Sin entreno: ' + esc(sinEntreno(calDay).n) + '.' : calDay < t ? 'No hubo sesión este día.' : 'Nada planificado este día.'}</p>`}</section>`;
 }
@@ -166,7 +166,9 @@ function renderSessions() {
   const list = document.getElementById('ses-list'), st = document.getElementById('st-ses');
   const scopeOn = !!window.SMB_CLOUD; if (!scopeOn && sesScope === 'club') sesScope = 'mias';
   const bar = v => `<div class="ses-bar">${scope}${v || ''}</div>`;
-  const scope = `<div class="seg scope wrap" role="group" aria-label="Qué ver"><button type="button" data-scope="mias" aria-pressed="${sesScope === 'mias'}">Mis sesiones</button><button type="button" data-scope="plan" aria-pressed="${sesScope === 'plan'}">Planificar</button>${scopeOn ? `<button type="button" data-scope="club" aria-pressed="${sesScope === 'club'}">Cuerpo técnico${clubSes().length ? ` · ${clubSes().length}` : ''}</button>` : ''}</div>`;
+  // 30 nov: un solo nivel de pestañas (antes «Mis sesiones / Planificar / Cuerpo técnico» y, debajo, «Calendario / Lista»)
+  const on = (sc, v) => sesScope === sc && (!v || sesView === v);
+  const scope = `<div class="seg scope wrap" role="group" aria-label="Qué ver"><button type="button" data-scope="mias" data-sview="cal" aria-pressed="${on('mias', 'cal')}">Calendario</button><button type="button" data-scope="mias" data-sview="list" aria-pressed="${on('mias', 'list')}">Lista</button><button type="button" data-scope="plan" aria-pressed="${on('plan')}">Planificar</button>${scopeOn ? `<button type="button" data-scope="club" aria-pressed="${on('club')}">Cuerpo técnico${clubSes().length ? ` · ${clubSes().length}` : ''}</button>` : ''}</div>`;
   if (sesScope === 'plan') {
     const fk = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.planFoco, sel = fk ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
     if (st) st.textContent = 'Qué quieres trabajar en cada entreno';
@@ -176,7 +178,7 @@ function renderSessions() {
   }
   if (sesScope === 'club') {
     if (st) st.textContent = `${clubSes().length} ${clubSes().length === 1 ? 'sesión' : 'sesiones'} de otros entrenadores`;
-    const segC = `<div class="seg" role="group" aria-label="Cómo ver las sesiones"><button type="button" data-sview="cal" aria-pressed="${sesView === 'cal'}">Calendario</button><button type="button" data-sview="list" aria-pressed="${sesView === 'list'}">Lista</button></div>`;
+    const segC = `<p class="sub"><button class="linkb" type="button" data-sview="${sesView === 'cal' ? 'list' : 'cal'}">${sesView === 'cal' ? 'Ver en lista' : 'Ver en calendario'}</button></p>`;
     if (sesView === 'cal') {
       const me = readAuthor(), all = [...clubSes().map(x => Object.assign({}, x.s, { _club: x })), ...sessions];
       const names = [...new Set([me, ...clubSes().map(x => x.autor)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -190,7 +192,7 @@ function renderSessions() {
   }
   const t = isoToday(), nx = sessions.filter(s => (s.fecha || '') >= t).length;
   if (st) st.textContent = sessions.length ? `${sessions.length} ${sessions.length === 1 ? 'sesión' : 'sesiones'}${nx ? ` · ${nx} ${nx === 1 ? 'próxima' : 'próximas'}` : ''}` : 'Todavía ninguna sesión.';
-  const seg = `<div class="seg" role="group" aria-label="Cómo ver las sesiones"><button type="button" data-sview="cal" aria-pressed="${sesView === 'cal'}">Calendario</button><button type="button" data-sview="list" aria-pressed="${sesView === 'list'}">Lista</button></div>`;
+  const seg = '';
   const teams = [...new Set(sessions.map(s => (s.equipo || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   if (sesTeam && !teams.includes(sesTeam)) sesTeam = '';
   const shown = sessions.filter(s => !sesTeam || (s.equipo || '').trim() === sesTeam);
@@ -232,7 +234,7 @@ function sesAction(act, s) {
   else if (act === 'del') confirmModal('¿Borrar esta sesión?', window.SMB_CLOUD ? 'Se borra de tu cuenta y del directorio del cuerpo técnico.' : 'Se borra solo de este navegador.', 'Borrar', () => { sessions = sessions.filter(x => x.id !== s.id); saveSes(); render(); });
 }
 document.getElementById('ses-list').addEventListener('click', e => {
-  const sc = e.target.closest('[data-scope]'); if (sc) { sesScope = sc.dataset.scope; clubN = 20; try { localStorage.setItem('smb-ses-scope', sesScope); } catch (er) {} render(); return; }
+  const sc = e.target.closest('[data-scope]'); if (sc) { sesScope = sc.dataset.scope; clubN = 20; if (sc.dataset.sview) sesView = sc.dataset.sview; try { localStorage.setItem('smb-ses-scope', sesScope); if (sc.dataset.sview) localStorage.setItem('smb-ses-view', sesView); } catch (er) {} render(); return; }
   const ca = e.target.closest('[data-cautor]'); if (ca) { clubAutor = ca.dataset.cautor; clubN = 20; render(); return; }
   if (e.target.closest('[data-cmore]')) { clubN += 20; render(); return; }
   const cb = e.target.closest('[data-sc]'); if (cb) {
@@ -313,7 +315,7 @@ function renderSesStep(msgHtml, msgCls) {
       <label class="ses-f">Entrenador<input type="text" data-f="entrenador" value="${esc(s.entrenador)}" autocapitalize="words" autocomplete="name" enterkeyhint="done"></label>
       ${isTec(s) ? `<label class="ses-f">Duración (min)<input type="number" inputmode="numeric" min="0" data-f="dur" value="${esc(s.dur || '')}"></label>` : ''}
     </div></section>
-    <section class="ses-sec"><h3>Objetivos de la sesión</h3><p class="sub">Una sesión completa trabaja las cuatro dimensiones. Mínimo: un objetivo técnico y uno táctico. Si atacas, define qué defensa va enlazada (y viceversa).</p>
+    <section class="ses-sec"><h3>Objetivos de la sesión</h3><p class="sub">Mínimo: un fundamento técnico y uno táctico.</p>
       <div class="ses-f">Fundamento(s) del día
         <span class="sub">Uno técnico y uno táctico. Salen primero los ejercicios que los trabajan.</span>
         ${s.fundamentos.length ? `<div class="opts">${s.fundamentos.map(f => `<button class="chip sm" type="button" aria-pressed="true" data-unfund="${esc(f)}" aria-label="Quitar ${esc(f)}">${esc(f)} <span aria-hidden="true">×</span></button>`).join('')}</div>` : ''}
@@ -323,8 +325,8 @@ function renderSesStep(msgHtml, msgCls) {
         <span class="sub">Te vuelve a salir en «Tuyos» y lo ve la Dirección Técnica.</span>
       </div>
       <div class="ses-f">Fase de juego priorizada<div class="opts"><button class="chip" type="button" data-fase-s="ataque" aria-pressed="${s.fase === 'ataque'}">Ataque</button><button class="chip" type="button" data-fase-s="defensa" aria-pressed="${s.fase === 'defensa'}">Defensa</button></div></div>
-      <p class="sub">Los cinco son opcionales: rellena los que te sirvan.</p>
-      <div class="ses-fields">${SES_OBJ.map(([k, l]) => fieldHTML('obj.' + k, l, O[k], 2)).join('')}</div>
+      <details class="ses-objs"${SES_OBJ.some(([k]) => O[k]) ? ' open' : ''}><summary>Objetivos por dimensión <span class="sub">(opcional)</span></summary>
+      <div class="ses-fields">${SES_OBJ.map(([k, l]) => fieldHTML('obj.' + k, l, O[k], 2)).join('')}</div></details>
     </section>`;
   } else if (step <= nB(s)) body = bloqueHTML(step - 1) + (isTec(s) && step === nB(s) ? '<div class="actions"><button class="btn" type="button" data-addb>+ Añadir otro ejercicio</button></div>' : '');
   else body = `<section class="ses-sec">${fieldHTML('reflexion', 'Reflexión y recuperación (valoración · estiramientos, hidratación, vuelta a la calma)', s.reflexion, 3)}</section>
@@ -450,7 +452,7 @@ function drawPicker() {
     ? `Ningún ejercicio está marcado con «${esc(pick.fund)}»: lo escribiste a mano. Cuando la Dirección Técnica lo pase a la lista del club, se podrá marcar en los ejercicios.`
     : `No hay ejercicios con este filtro.${pick.fund ? ' Prueba con «Cualquiera».' : ''}${pick.onlyTipo ? ' Prueba a quitar «Solo ' + esc(tipoName(B.tipo).toLowerCase()) + '».' : ''}`;
   picker.innerHTML = `<div class="pk-wrap">
-    <div class="ed-bar"><h2>${esc(B.head)}</h2><div class="actions"><button class="btn primary" type="button" id="pk-create">+ Crear un ejercicio nuevo</button><button class="btn ghost" type="button" id="pk-close">Cancelar</button></div></div>
+    <div class="ed-bar"><h2>${esc(B.head)}</h2><div class="actions"><button class="btn" type="button" id="pk-create">+ Crear uno nuevo</button><button class="btn ghost" type="button" id="pk-close">Cancelar</button></div></div>
     <div class="fsel">
       <div class="opts"><button class="chip sm" type="button" data-pk-src="banco" aria-pressed="${pick.src === 'banco'}">Banco del club</button><button class="chip sm" type="button" data-pk-src="mias" aria-pressed="${pick.src === 'mias'}">Mis ejercicios</button></div>
       <button class="chip sm" type="button" id="pk-tipo" aria-pressed="${pick.onlyTipo}">Solo ${esc(tipoName(B.tipo).toLowerCase())}</button>
@@ -502,20 +504,20 @@ function backToSes(i, t, inBank) {
 function openSheet(s) {
   const v = document.createElement('div');
   v.className = 'sheet'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Ficha de sesión');
-  const O = s.obj, val = x => x ? esc(x) : '<span class="dash">—</span>';
+  // 30 nov: la ficha enseña solo lo que está escrito (antes, «—» en cada campo vacío)
+  const O = s.obj, val = x => x ? esc(x) : '', row = (l, x) => x ? `<dt>${esc(l)}</dt><dd>${esc(x)}</dd>` : '';
+  const objs = row('Fundamento(s) del día', fundamentoText(s)) + (s.fase ? `<dt>Fase priorizada</dt><dd>${s.fase === 'ataque' ? 'Ataque' : 'Defensa'}</dd>` : '') + SES_OBJ.map(([k, l]) => row(l.replace('Objetivo ', '').replace(/^./, c => c.toUpperCase()), O[k])).join('');
   v.innerHTML = `<div class="sheet-bar"><button class="btn" type="button" data-close>Cerrar</button></div>
   <div class="paper">
     <header class="p-head"><img src="${LOGO}" alt="Escudo del CHP Santa María la Blanca" width="64" height="64"><div><div class="p-eyebrow">CHP Santa María la Blanca · Dirección Técnica</div><h2>${isTec(s) ? 'Sesión de tecnificación' : 'Ficha de sesión'}</h2><div>${esc(s.equipo || 'Sin equipo')} · ${esc(fmtDate(s.fecha))}</div></div></header>
     <table class="p-data"><tr><th>Equipo / categoría</th><th>Fecha</th><th>Microciclo</th><th>Entrenador</th><th>Tiempo</th></tr>
       <tr><td>${val(s.equipo)}</td><td>${val(s.fecha ? s.fecha.split('-').reverse().join('/') : '')}</td><td>${val(s.micro)}</td><td>${val(s.entrenador)}</td><td>${sesTotal(s) ? sesTotal(s) + ' min' : val('')}</td></tr></table>
-    <section class="p-sec"><h3>Objetivos de la sesión</h3>
-      <dl class="p-dl"><dt>Fundamento(s) del día</dt><dd>${val(fundamentoText(s))}</dd><dt>Fase priorizada</dt><dd>${s.fase === 'ataque' ? '☒ Ataque ☐ Defensa' : s.fase === 'defensa' ? '☐ Ataque ☒ Defensa' : '☐ Ataque ☐ Defensa'}</dd>
-      ${SES_OBJ.map(([k, l]) => `<dt>${esc(l.replace('Objetivo ', '').replace(/^./, c => c.toUpperCase()))}</dt><dd>${val(O[k])}</dd>`).join('')}</dl></section>
+    ${objs ? `<section class="p-sec"><h3>Objetivos de la sesión</h3><dl class="p-dl">${objs}</dl></section>` : ''}
     ${s.bloques.map((b, i) => `<section class="p-sec p-b"><h3 class="p-bar"><span>${esc(blk(s, i).head)}</span><span>${b.min ? esc(b.min) + ' min' : ''}</span></h3><p class="p-sub">${esc(blk(s, i).d)}</p>
       <p class="p-task"><b>${esc(taskLabel(b.task) || 'Sin ejercicio elegido')}</b>${b.task ? ` <span>${esc(taskSource(b.task))}</span>` : ''}</p>
       ${b.task ? `<div class="p-fig">${diagramSVG(b.task.diagram, taskLabel(b.task))}</div>` : ''}
-      <dl class="p-dl">${SES_FIELDS.map(([k, l]) => `<dt>${esc(l)}</dt><dd>${val(b[k])}</dd>`).join('')}</dl></section>`).join('')}
-    <section class="p-sec"><h3>Reflexión y recuperación</h3><p class="p-pre">${val(s.reflexion)}</p></section>
+      ${SES_FIELDS.some(([k]) => b[k]) ? `<dl class="p-dl">${SES_FIELDS.map(([k, l]) => row(l, b[k])).join('')}</dl>` : ''}</section>`).join('')}
+    ${s.reflexion ? `<section class="p-sec"><h3>Reflexión y recuperación</h3><p class="p-pre">${esc(s.reflexion)}</p></section>` : ''}
     ${pistaRegHTML(s)}
     <footer class="p-foot">SMB · Ficha de sesión · Hockey sobre patines</footer>
   </div>`;

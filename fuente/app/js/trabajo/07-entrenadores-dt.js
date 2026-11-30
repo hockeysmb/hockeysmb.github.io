@@ -133,8 +133,12 @@ function renderDT() {
   if (!DT_TABS.some(([k]) => k === dtTab)) dtTab = 'resumen';
   const X = dtState(), CL = X.CL, nb = X.pend.length + X.nuevos.length + X.inbox;
   document.getElementById('st-dt').textContent = `${bank.tasks.length} ejercicios en el banco · ${(bank.coaches || []).length} en el vestuario`;
-  const badge = { banco: X.inbox, revisar: rvQueue().list.length + ccPend().length, equipo: X.espera };
-  tabs.innerHTML = `<div class="seg wrap" role="group" aria-label="Partes de la Dirección Técnica">${DT_TABS.map(([k, l]) => `<button type="button" data-dttab="${k}" aria-pressed="${dtTab === k}">${l}${badge[k] ? ` · ${badge[k]}` : ''}</button>`).join('')}</div>`;
+  // 30 nov: un solo nivel de pestañas. «Cuerpo técnico» se parte en Equipos y Entrenadores (seguimiento y acceso juntos); el vestuario va con la Liga
+  if (dtTab === 'equipo' && dtSub === 'vest') { dtTab = 'liga'; dtSub = 'equipos'; }
+  if (dtTab === 'equipo' && dtSub === 'seg') dtSub = 'acceso';
+  const badge = { banco: X.inbox, revisar: rvQueue().list.length + ccPend().length, 'equipo:acceso': X.espera };
+  const flat = DT_TABS.flatMap(([k, l]) => k === 'equipo' ? [['equipo', 'equipos', 'Equipos'], ['equipo', 'acceso', 'Entrenadores']] : [[k, '', l]]);
+  tabs.innerHTML = `<div class="seg wrap" role="group" aria-label="Partes de la Dirección Técnica">${flat.map(([k, sb, l]) => { const id = sb ? `${k}:${sb}` : k, on = dtTab === k && (!sb || dtSub === sb); return `<button type="button" data-dttab="${k}"${sb ? ` data-dtsub="${sb}"` : ''} aria-pressed="${on}">${l}${badge[id] ? ` · ${badge[id]}` : ''}</button>`; }).join('')}</div>`;
   rv.hidden = dtTab !== 'banco';
   if (!CL && !rv.dataset.init) { rv.open = true; rv.dataset.init = '1'; }
   document.getElementById('dt-pre').innerHTML = CL && dtTab === 'banco' && X.inbox ? CL.inboxHTML() : '';
@@ -142,12 +146,10 @@ function renderDT() {
   if (dtTab === 'resumen') h = dtResumenHTML(X);
   else if (dtTab === 'revisar') h = dtRevisarHTML() + dtContHTML();
   else if (dtTab === 'banco') h = dtBancoHTML(X);
-  else if (dtTab === 'liga') h = dtLigaHTML();
+  else if (dtTab === 'liga') h = dtLigaHTML() + dtVestHTML();
   else if (dtTab === 'equipo') {
-    const subs = [['equipos', 'Equipos'], ['seg', 'Seguimiento'], ...(CL ? [['acceso', 'Acceso']] : []), ['vest', 'Vestuario']];
-    if (!subs.some(x => x[0] === dtSub)) dtSub = 'equipos';
-    const cuerpo = dtSub === 'equipos' ? dtEquiposHTML() : dtSub === 'seg' ? dtSeguimientoHTML() : dtSub === 'acceso' ? (CL ? CL.accessHTML() : '') : dtVestHTML();
-    h = `<div class="seg dt-sub" role="group" aria-label="Cuerpo técnico">${subs.map(([k, l]) => `<button type="button" data-dtsub="${k}" aria-pressed="${dtSub === k}">${l}</button>`).join('')}</div>${cuerpo}`;
+    if (dtSub !== 'acceso') dtSub = 'equipos';
+    h = dtSub === 'equipos' ? dtEquiposHTML() : (CL ? CL.accessHTML() : '') + dtSeguimientoHTML();
   }
   else if (dtTab === 'horario') h = dtHorarioHTML();
   box.innerHTML = h + '<p class="msg" id="dt-msg" aria-live="polite"></p>';
@@ -209,7 +211,7 @@ function serieDone(id) { const S = serieGet(); if (!S || S.ids[0] !== id) return
 document.getElementById('v-dt').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.cc) { ccAction(b); return; }
-  if (b.dataset.dttab) { dtTab = b.dataset.dttab; render(); scrollTo({ top: 0 }); return; }
+  if (b.dataset.dttab) { dtTab = b.dataset.dttab; if (b.dataset.dtsub) dtSub = b.dataset.dtsub; render(); scrollTo({ top: 0 }); return; }
   if (b.dataset.dtsub) { dtSub = b.dataset.dtsub; render(); scrollTo({ top: 0 }); return; }
   if (b.dataset.dtgo) { const [t, sb] = b.dataset.dtgo.split(':'); goDT(t, null, false, sb); return; }
   if (b.dataset.dtAlias !== undefined) { setAlias(b.dataset.dtAlias, b.dataset.to); return; }
