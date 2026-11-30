@@ -14,7 +14,7 @@ async def main():
     await pg.click('[data-nav="ejercicios"]'); await pg.click('#btn-new'); await pg.wait_for_timeout(300)
     await pg.fill('#f-title','Pase y control con oposición')
     await pg.click('[data-tipo="tecnico"]')
-    await pg.click('[data-tcat="ben"]'); await pg.click('[data-tf="Pase y control"]'); await pg.click('[data-tf="1c1 en defensa"]')
+    await pg.click('.tec-grp > summary'); await pg.click('[data-tcat="ben"]'); await pg.click('[data-tf="Pase y control"]'); await pg.click('[data-tf="1c1 en defensa"]')
     await pg.click('[data-tec="Pase de pala y cuchara con oposición dinámica"]'); await pg.click('[data-tec="No ir a buscar la bola"]')
     el=await pg.query_selector('.tec-grp'); await el.scroll_into_view_if_needed(); await el.screenshot(path=O+'editor.png')
     await pg.fill('#f-author','Lucas'); await pg.click('#ed-save-mine'); await pg.wait_for_timeout(500); print('msg', await pg.evaluate("document.getElementById('ed-msg').textContent"), await pg.evaluate('document.getElementById("editor").hidden'))

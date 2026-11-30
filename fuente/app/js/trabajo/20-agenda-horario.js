@@ -101,6 +101,9 @@ function myWeekHTML() {
   const items = [...L.map(it => ({ f: it.fecha, h: it.g.ini, html: agRowHTML(it, false) })),
                  ...P.map(p => ({ f: p.fecha, h: p.hora || '23:59', part: true, html: agPartidoHTML(p) }))]
     .sort((a, b) => a.f.localeCompare(b.f) || String(a.h).localeCompare(String(b.h)));
+  // 30 nov: un solo protagonista. Lo primero que hay que preparar va destacado; el resto, con un enlace discreto
+  const iNext = items.findIndex(x => x.html.includes('btn small primary'));
+  items.forEach((x, i) => { x.html = i === iNext ? x.html.replace('<li class="ag-row', '<li class="ag-row ag-next') : x.html.replace('btn small primary', 'btn small ag-go'); });
   const todo = L.filter(it => !sesDe(it) && meToca(it)).length;
   const resumen = [todo ? `${todo} sin preparar` : '', P.length ? `${P.length} ${P.length === 1 ? 'partido' : 'partidos'}` : ''].filter(Boolean).join(' · ') || 'Todo preparado';
   // un partido no se esconde nunca detrás de «ver más», aunque caiga el domingo
