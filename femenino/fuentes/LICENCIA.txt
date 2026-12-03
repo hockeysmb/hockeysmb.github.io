@@ -1,0 +1,2 @@
+Caveat, Fraunces e Inter: SIL Open Font License 1.1 (https://openfontlicense.org).
+Archivos tomados de los paquetes @fontsource de npm (subconjunto latino, que cubre el español).

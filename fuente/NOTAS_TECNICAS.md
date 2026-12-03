@@ -866,3 +866,9 @@ Sin funciones nuevas ni datos nuevos. Nada cambia en Firestore ni en las reglas.
 - **Editor.** «Técnica y táctica individual» va en `<details class="tec-grp">`, abierto si hay categoría o técnica marcada (o si el usuario lo abrió: `ed.tecDet`).
 - **Dirección Técnica.** Un nivel: Resumen, Revisar, Banco, Equipos, Entrenadores, Liga y Horario. Equipos y Entrenadores siguen siendo `dtTab='equipo'` con `dtSub` `equipos` / `acceso` (los botones llevan los dos atributos). Entrenadores = acceso + seguimiento. El vestuario va al final de Liga. `dtSub='seg'` se trata como `acceso` y `'vest'` lleva a Liga.
 - **Pruebas tocadas:** `art_tecnica` y `art_contenidos` abren `.tec-grp > summary`; `web_general` usa el enlace de calendario/lista del cuerpo técnico.
+
+## Sin buscadores y sin Google Fonts (2 dic)
+
+- Las dos apps llevan `<meta name="robots" content="noindex, nofollow">`: son privadas y no deben salir en Google. No hay `robots.txt` a propósito: si bloqueara el rastreo, Google no vería el «noindex».
+- Las letras van en la propia web: `fuente/web/fuentes/` (lo copia `construir_web.py`, que además cambia el enlace de Google Fonts de `cabecera.html` por `fuentes/fuentes.css`) y `femenino/fuentes/`. El artifact de claude.ai sigue usando Google Fonts (`cabecera.html` no cambia). Licencia SIL OFL; archivos de los paquetes `@fontsource` (subconjunto latino).
+- Así, al abrir la web no se pide nada a terceros salvo Firebase (que es donde viven los datos) y, solo al exportar a PDF, jsPDF.
