@@ -94,7 +94,7 @@
     {"id": "be2-BenjamínD-7_2", "eq": "Benjamín D", "cat": "Benjamín 2ª", "j": 7, "fecha": "2026-11-28", "hora": "17:15", "pista": "", "rival": "CHP Majadahonda", "casa": false, "res": "0-8"},
     {"id": "be2-BenjamínE-7_2", "eq": "Benjamín E", "cat": "Benjamín 2ª", "j": 7, "fecha": "2026-11-29", "hora": "12:00", "pista": "", "rival": "Cde el Casar B", "casa": true, "res": "4-4"},
     {"id": "be2-BenjamínC-5_2", "eq": "Benjamín C", "cat": "Benjamín 2ª", "j": 5, "fecha": "2026-11-29", "hora": "17:00", "pista": "", "rival": "Sanse Hockey", "casa": false, "res": "2-5"},
-    {"id": "be2-BenjamínE-1", "eq": "Benjamín E", "cat": "Benjamín 2ª", "j": 1, "fecha": "2026-12-12", "hora": "", "pista": "", "rival": "Alameda de Osuna B", "casa": false, "res": ""},
+    {"id": "be2-BenjamínE-1", "eq": "Benjamín E", "cat": "Benjamín 2ª", "j": 1, "fecha": "2026-12-12", "hora": "10:45", "pista": "", "rival": "Alameda de Osuna B", "casa": false, "res": ""},
     {"id": "be2-BenjamínD-1", "eq": "Benjamín D", "cat": "Benjamín 2ª", "j": 1, "fecha": "2026-12-12", "hora": "12:00", "pista": "", "rival": "Santa María la Blanca C", "casa": true, "res": ""},
     {"id": "be2-BenjamínC-1", "eq": "Benjamín C", "cat": "Benjamín 2ª", "j": 1, "fecha": "2026-12-12", "hora": "12:00", "pista": "", "rival": "Santa María la Blanca E", "casa": false, "res": ""},
     {"id": "be2-BenjamínE-2", "eq": "Benjamín E", "cat": "Benjamín 2ª", "j": 2, "fecha": "2026-12-18", "hora": "17:30", "pista": "", "rival": "Santa María la Blanca D", "casa": true, "res": ""},
